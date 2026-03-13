@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Goodnight, Yashika 🌙</title>
+<meta name="theme-color" content="#05030e">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --ink:#05030e;--deep:#0a0618;
+  --gold:#f0c060;--gold2:#ffd97d;
+  --rose:#ffb3c8;--lav:#c8b4f0;
+  --moon:#fff8dc;--star:#ffe066;
+  --text:#f0e6d0;--muted:rgba(240,230,208,.55);
+}
+html,body{
+  width:100%;min-height:100vh;
+  background:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+/* ── NIGHT SKY CANVAS ── */
+#sky{position:fixed;inset:0;z-index:0;}
+
+/* ── MOON ── */
+.moon{
+  position:fixed;top:clamp(16px,5vw,36px);right:clamp(20px,6vw,50px);
+  width:clamp(52px,14vw,90px);height:clamp(52px,14vw,90px);
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fff8dc,#ffe090 40%,#d4a820 100%);
+  box-shadow:0 0 22px rgba(255,220,100,.4),0 0 55px rgba(255,200,60,.18),0 0 100px rgba(255,180,40,.08);
+  z-index:1;
+  animation:moonGlow 4s ease-in-out infinite;
+}
+.moon::before{
+  content:'';position:absolute;top:12%;left:18%;
+  width:22%;height:22%;border-radius:50%;
+  background:rgba(255,255,220,.35);
+}
+.moon::after{
+  content:'';position:absolute;top:38%;left:55%;
+  width:14%;height:14%;border-radius:50%;
+  background:rgba(255,255,220,.22);
+}
+@keyframes moonGlow{
+  0%,100%{box-shadow:0 0 22px rgba(255,220,100,.4),0 0 55px rgba(255,200,60,.18);}
+  50%{box-shadow:0 0 32px rgba(255,220,100,.6),0 0 75px rgba(255,200,60,.28);}
+}
+
+/* ── PAGE ── */
+.page{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:clamp(80px,18vw,130px) clamp(18px,5vw,36px) clamp(36px,8vw,60px);
+}
+
+/* ── SCENE 1: CANDLE ── */
+#sceneCandle{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(12px,3.5vw,22px);
+  animation:fadeIn 1.2s ease forwards;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.candle-label{
+  font-family:'Caveat',cursive;
+  font-size:clamp(14px,3.8vw,20px);
+  color:var(--muted);
+  letter-spacing:1px;
+  text-align:center;
+}
+.candle-sub{
+  font-size:clamp(12px,3vw,15px);
+  color:rgba(240,230,208,.38);
+  text-align:center;
+  animation:subtlePulse 2s ease-in-out infinite;
+}
+@keyframes subtlePulse{0%,100%{opacity:.38;}50%{opacity:.75;}}
+
+/* CANDLE SVG */
+.candle-wrap{
+  position:relative;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;
+  width:clamp(90px,24vw,150px);
+}
+.candle-wrap svg{width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(255,180,60,.35));}
+.candle-wrap:active{transform:scale(.96);}
+
+/* flame flicker */
+.flame{animation:flameDance 1.4s ease-in-out infinite;transform-origin:50% 100%;}
+@keyframes flameDance{
+  0%,100%{transform:scaleX(1) scaleY(1) rotate(-1deg);}
+  25%{transform:scaleX(.85) scaleY(1.1) rotate(2deg);}
+  50%{transform:scaleX(1.1) scaleY(.92) rotate(-2deg);}
+  75%{transform:scaleX(.9) scaleY(1.08) rotate(1deg);}
+}
+.flame-glow{animation:flameGlow 1.4s ease-in-out infinite;}
+@keyframes flameGlow{0%,100%{opacity:.7;}50%{opacity:1;}}
+
+/* blown state */
+.candle-wrap.blown .flame{animation:blowOut .5s ease forwards;}
+.candle-wrap.blown .flame-glow{animation:blowOut .5s ease forwards;}
+@keyframes blowOut{to{opacity:0;transform:translateY(-20px) scaleX(.2);}}
+/* smoke after blow */
+.smoke{
+  position:absolute;
+  left:50%;bottom:72%;
+  transform:translateX(-50%);
+  width:4px;height:0;
+  background:linear-gradient(to top,rgba(200,200,200,.5),transparent);
+  border-radius:2px;
+  opacity:0;
+  pointer-events:none;
+}
+.candle-wrap.blown .smoke{
+  animation:smokeRise 2s ease forwards .1s;
+}
+@keyframes smokeRise{
+  0%{height:0;opacity:.7;}
+  40%{height:clamp(30px,8vw,55px);opacity:.5;}
+  100%{height:clamp(50px,13vw,90px);opacity:0;transform:translateX(calc(-50% + 8px));}
+}
+
+/* ── SCENE 2: STARS + LETTER ── */
+#sceneLetter{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(14px,4vw,24px);
+  opacity:0;
+  animation:none;
+}
+#sceneLetter.show{
+  display:flex;
+  animation:fadeIn 1.4s ease .2s forwards;
+}
+
+/* star name */
+.star-name{
+  font-family:'Caveat',cursive;
+  font-size:clamp(28px,9vw,58px);
+  font-weight:700;
+  color:var(--gold2);
+  text-shadow:0 0 14px rgba(255,210,80,.6),0 0 35px rgba(255,180,40,.3);
+  letter-spacing:clamp(3px,1.5vw,8px);
+  text-align:center;
+  animation:nameShimmer 3s linear infinite;
+}
+@keyframes nameShimmer{
+  0%,100%{filter:brightness(1);}
+  50%{filter:brightness(1.2);}
+}
+.star-name-sub{
+  font-size:clamp(11px,2.8vw,14px);
+  color:var(--muted);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-align:center;
+  margin-top:-8px;
+}
+
+/* LETTER CARD */
+.letter{
+  width:clamp(292px,90vw,440px);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(240,192,96,.18);
+  border-radius:16px;
+  padding:clamp(20px,5.5vw,32px) clamp(18px,5vw,28px);
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(6px);
+}
+/* shimmer sweep */
+.letter::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(240,192,96,.05),transparent);
+  animation:letterScan 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes letterScan{0%{left:-50%;}100%{left:150%;}}
+/* corner stars */
+.letter::before{
+  content:'✦';
+  position:absolute;top:10px;right:14px;
+  font-size:12px;color:rgba(240,192,96,.4);
+  text-shadow:0 0 6px rgba(240,192,96,.4);
+}
+
+.letter-greeting{
+  font-family:'Caveat',cursive;
+  font-size:clamp(17px,4.5vw,24px);
+  font-weight:700;
+  color:var(--gold2);
+  margin-bottom:clamp(12px,3.2vw,18px);
+}
+.letter-body{
+  font-size:clamp(13.5px,3.3vw,16px);
+  color:var(--text);
+  line-height:2;
+  font-style:italic;
+}
+.letter-body em{
+  font-style:normal;
+  color:var(--gold2);
+}
+.letter-body .rose{color:var(--rose);}
+.letter-sign{
+  margin-top:clamp(14px,3.5vw,20px);
+  font-family:'Caveat',cursive;
+  font-size:clamp(16px,4.2vw,22px);
+  color:var(--muted);
+  text-align:right;
+}
+
+/* WISH STARS interactive */
+.wish-stars-label{
+  font-family:'Caveat',cursive;
+  font-size:clamp(13px,3.4vw,17px);
+  color:var(--muted);
+  text-align:center;
+  letter-spacing:1px;
+}
+.wish-stars{
+  display:flex;gap:clamp(14px,4.5vw,26px);
+  justify-content:center;
+  margin-top:2px;
+}
+.wish-star{
+  font-size:clamp(28px,8vw,46px);
+  cursor:pointer;
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;
+  animation:starFloat 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 8px rgba(255,220,80,.4));
+  transition:transform .15s;
+}
+.wish-star:nth-child(2){animation-delay:.5s;}
+.wish-star:nth-child(3){animation-delay:1s;}
+.wish-star:active{transform:scale(1.4)!important;}
+.wish-star.wished{
+  animation:starWished .6s ease forwards;
+  filter:drop-shadow(0 0 16px rgba(255,220,80,.9));
+}
+@keyframes starFloat{
+  0%,100%{transform:translateY(0) rotate(-5deg);}
+  50%{transform:translateY(-7px) rotate(5deg);}
+}
+@keyframes starWished{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.6) rotate(20deg);}
+  100%{transform:scale(1.1) rotate(0deg);}
+}
+
+.wish-msg{
+  font-family:'Caveat',cursive;
+  font-size:clamp(14px,3.8vw,19px);
+  color:var(--rose);
+  text-align:center;
+  min-height:28px;
+  transition:opacity .4s;
+  text-shadow:0 0 10px rgba(255,179,200,.5);
+  padding:0 10px;
+}
+
+/* POETRY */
+.poetry-wrap{
+  width:clamp(292px,90vw,440px);
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(10px,3vw,16px);
+  margin-top:-6px;
+}
+.poetry-top{
+  font-size:clamp(11px,2.8vw,14px);
+  color:rgba(240,192,96,.35);
+  letter-spacing:6px;
+  text-align:center;
+}
+.poetry-body{
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;
+  text-align:center;
+  padding:clamp(18px,5vw,28px) clamp(16px,4.5vw,24px);
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(240,192,96,.1);
+  border-radius:16px;
+  position:relative;
+  overflow:hidden;
+}
+.poetry-body::before{
+  content:'"';
+  position:absolute;top:8px;left:16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,12vw,72px);
+  color:rgba(240,192,96,.1);
+  line-height:1;
+  pointer-events:none;
+}
+.poetry-body span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(13.5px,3.4vw,16.5px);
+  font-style:italic;
+  color:rgba(240,230,208,.82);
+  line-height:1.85;
+  letter-spacing:.3px;
+}
+.poetry-body span.gap{
+  display:block;height:clamp(8px,2.2vw,14px);
+}
+.poetry-end{
+  font-family:'Caveat',cursive !important;
+  font-style:normal !important;
+  font-size:clamp(15px,4vw,19px) !important;
+  color:var(--gold2) !important;
+  text-shadow:0 0 10px rgba(255,210,80,.4);
+  margin-top:2px;
+}
+.rose-line{
+  color:var(--rose) !important;
+  text-shadow:0 0 10px rgba(255,179,200,.35) !important;
+  font-size:clamp(13px,3.4vw,16px) !important;
+}
+
+
+.goodnight{
+  font-family:'Caveat',cursive;
+  font-size:clamp(18px,5.5vw,32px);
+  font-weight:700;
+  color:var(--lav);
+  text-shadow:0 0 12px rgba(200,180,240,.4),0 0 28px rgba(180,140,240,.2);
+  text-align:center;
+  letter-spacing:2px;
+  animation:lavPulse 3s ease-in-out infinite;
+}
+@keyframes lavPulse{
+  0%,100%{opacity:.85;}
+  50%{opacity:1;text-shadow:0 0 18px rgba(200,180,240,.6),0 0 40px rgba(180,140,240,.3);}
+}
+
+/* ── PARTICLES ── */
+.pt{position:fixed;pointer-events:none;z-index:50;border-radius:50%;animation:ptUp ease-out forwards;}
+@keyframes ptUp{0%{opacity:1;transform:translate(0,0) scale(1);}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.06);}}
+.pop-star{position:fixed;pointer-events:none;z-index:52;animation:starPop ease-out forwards;line-height:1;}
+@keyframes starPop{0%{opacity:1;transform:translate(0,0) scale(1.2) rotate(0deg);}75%{opacity:1;}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.3) rotate(var(--r));}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<!-- MOON -->
+<div class="moon"></div>
+
+<div class="page">
+
+  <!-- SCENE 1: CANDLE -->
+  <div id="sceneCandle">
+    <div class="candle-label">one last thing for tonight 🌙</div>
+
+    <div class="candle-wrap" id="candleWrap">
+      <div class="smoke" id="smoke"></div>
+      <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="candleBody" cx="40%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#fff8e8"/>
+            <stop offset="55%" stop-color="#f5e6c0"/>
+            <stop offset="100%" stop-color="#d4b870"/>
+          </radialGradient>
+          <radialGradient id="flameOuter" cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#fff4a0"/>
+            <stop offset="40%" stop-color="#ffcc40"/>
+            <stop offset="75%" stop-color="#ff8c00"/>
+            <stop offset="100%" stop-color="rgba(255,60,0,0)"/>
+          </radialGradient>
+          <radialGradient id="flameInner" cx="50%" cy="70%" r="40%">
+            <stop offset="0%" stop-color="#fff8e0"/>
+            <stop offset="60%" stop-color="#fff0a0"/>
+            <stop offset="100%" stop-color="rgba(255,240,80,0)"/>
+          </radialGradient>
+          <filter id="flameBlur">
+            <feGaussianBlur stdDeviation="1.5"/>
+          </filter>
+          <radialGradient id="glowR" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,180,40,.6)"/>
+            <stop offset="100%" stop-color="rgba(255,180,40,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- flame glow on candle top -->
+        <ellipse class="flame-glow" cx="50" cy="62" rx="28" ry="18" fill="url(#glowR)" filter="url(#flameBlur)"/>
+
+        <!-- FLAME -->
+        <g class="flame">
+          <!-- outer flame -->
+          <ellipse cx="50" cy="46" rx="13" ry="22" fill="url(#flameOuter)"/>
+          <!-- inner flame -->
+          <ellipse cx="50" cy="52" rx="7" ry="14" fill="url(#flameInner)"/>
+          <!-- flame tip -->
+          <ellipse cx="50" cy="28" rx="4" ry="8" fill="rgba(255,255,220,.8)"/>
+        </g>
+
+        <!-- WICK -->
+        <line x1="50" y1="68" x2="50" y2="74" stroke="#4a3000" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- CANDLE BODY -->
+        <rect x="28" y="72" width="44" height="120" rx="6" fill="url(#candleBody)"/>
+        <!-- body shine left -->
+        <rect x="34" y="76" width="6" height="112" rx="3" fill="rgba(255,255,255,.25)"/>
+        <!-- body shine right -->
+        <rect x="60" y="76" width="4" height="112" rx="2" fill="rgba(0,0,0,.06)"/>
+        <!-- wax drips -->
+        <ellipse cx="38" cy="82" rx="5" ry="8" fill="rgba(255,255,240,.4)"/>
+        <ellipse cx="62" cy="90" rx="4" ry="6" fill="rgba(255,255,240,.3)"/>
+        <!-- candle bottom rounded -->
+        <rect x="24" y="186" width="52" height="12" rx="6" fill="#c4a050" opacity=".6"/>
+
+        <!-- BASE PLATE -->
+        <ellipse cx="50" cy="196" rx="36" ry="8" fill="#b8943c" opacity=".5"/>
+        <ellipse cx="50" cy="196" rx="30" ry="5" fill="#d4a840" opacity=".4"/>
+      </svg>
+    </div>
+
+    <div class="candle-sub">tap the candle to blow it out 🕯️</div>
+  </div>
+
+  <!-- SCENE 2: STARS + LETTER -->
+  <div id="sceneLetter">
+
+    <div class="star-name">✦ Yashika ✦</div>
+    <div class="star-name-sub">a star was named tonight 🌟</div>
+
+    <div class="letter">
+      <div class="letter-greeting">Dear Yashika, 🌙</div>
+      <div class="letter-body">
+        The day is almost over — and before it ends,
+        I just want to say something I really mean. 🌸<br><br>
+
+        From whatever little I know of you,
+        I genuinely feel —
+        you are one of the <em>most wonderful people</em>
+        I've come across.
+        Just simply good. Warm. Real. 💛<br><br>
+
+        You deserve so much in this life —
+        <em>happiness that doesn't run out</em>,
+        wishes that actually come true,
+        and every little dream you've been
+        quietly holding onto.
+        I hope it all finds you. 🌟<br><br>
+
+        And if I ever said or did something
+        that hurt you, even without realising —
+        <span class="rose">I'm truly sorry for that.</span><br><br>
+
+        Honestly? I wish I had your address. 🏠<br>
+        Because I would've shown up at your door —
+        a KitKat in one hand,
+        a little bouquet in the other,
+        and the <em>biggest smile</em> on my face
+        just to see yours. 🍫🌸🎁<br><br>
+
+        But since the universe had other plans,
+        I poured everything into <em>this</em> instead —
+        every little detail, every word,
+        all of it just for you. ✨<br><br>
+
+        I really hope it made you smile today.
+        Even just a little would mean
+        <em>everything</em> to me. 💛<br><br>
+
+        <span class="rose">Happy Birthday, one last time. 🎂</span><br><br>
+        Now close your eyes — and make a wish. ⭐
+      </div>
+      <div class="letter-sign">— with the warmest wishes, always 🌙</div>
+    </div>
+
+    <!-- POETRY -->
+    <div class="poetry-wrap">
+      <div class="poetry-top">✦ &nbsp; &nbsp; ✦ &nbsp; &nbsp; ✦</div>
+      <div class="poetry-body">
+        <span>Some people walk into your world quietly,</span>
+        <span>and somehow make it a little brighter —</span>
+        <span>without even trying. 🌸</span>
+        <span class="gap"></span>
+        <span>You're one of those people, Yashika.</span>
+        <span>The kind the stars remember by name,</span>
+        <span>the kind that deserves every good thing</span>
+        <span>this world has hidden away. 💛</span>
+        <span class="gap"></span>
+        <span>So on this night, under all these stars —</span>
+        <span>I hope the universe heard your birthday wish,</span>
+        <span>packed it carefully,</span>
+        <span>and is already on its way to you. 🌟</span>
+        <span class="gap"></span>
+        <span class="poetry-end">Happy Birthday. 🎂</span>
+        <span class="poetry-end rose-line">May your life always feel</span>
+        <span class="poetry-end rose-line">as warm as tonight's sky. 🌙</span>
+      </div>
+      <div class="poetry-top">✦ &nbsp; &nbsp; ✦ &nbsp; &nbsp; ✦</div>
+    </div>
+
+    <div class="wish-stars-label">✦ tap a star &amp; make a wish ✦</div>
+    <div class="wish-stars">
+      <div class="wish-star" data-idx="0">⭐</div>
+      <div class="wish-star" data-idx="1">🌟</div>
+      <div class="wish-star" data-idx="2">✨</div>
+    </div>
+    <div class="wish-msg" id="wishMsg"></div>
+
+    <div class="goodnight">Goodnight, Yashika 🌙</div>
+
+  </div>
+
+</div><!-- /page -->
+
+<script>
+/* ── SKY CANVAS ── */
+const sky=document.getElementById('sky'),sctx=sky.getContext('2d');
+let W,H,_stars=null,shootX=null,shootY=null,shootP=0,shootActive=false;
+function initSky(){W=sky.width=innerWidth;H=sky.height=innerHeight;_stars=null;}
+function drawSky(){
+  sctx.clearRect(0,0,W,H);
+  /* gradient bg */
+  const bg=sctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#02010a');
+  bg.addColorStop(.4,'#05030e');
+  bg.addColorStop(1,'#0a0520');
+  sctx.fillStyle=bg;sctx.fillRect(0,0,W,H);
+  /* stars */
+  if(!_stars){
+    _stars=[];
+    for(let i=0;i<220;i++)_stars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*.95+.1,
+      ph:Math.random()*Math.PI*2,
+      sp:Math.random()*.003+.0006,
+      c:Math.random()>.4?'255,240,180':'200,180,255'
+    });
+  }
+  _stars.forEach(s=>{
+    const a=.08+.5*(Math.sin(Date.now()*s.sp+s.ph)*.5+.5);
+    sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sctx.fillStyle=`rgba(${s.c},${a})`;sctx.fill();
+  });
+  /* shooting star */
+  if(shootActive){
+    shootP+=.022;
+    const sx=shootX+shootP*W*.55;
+    const sy=shootY+shootP*H*.22;
+    const len=clamp(60,W*.12,120);
+    const grad=sctx.createLinearGradient(sx-len,sy-len*.4,sx,sy);
+    grad.addColorStop(0,'rgba(255,240,180,0)');
+    grad.addColorStop(1,'rgba(255,240,180,.85)');
+    sctx.beginPath();sctx.moveTo(sx-len,sy-len*.4);sctx.lineTo(sx,sy);
+    sctx.strokeStyle=grad;sctx.lineWidth=1.8;sctx.stroke();
+    if(shootP>1){shootActive=false;}
+  }
+  requestAnimationFrame(drawSky);
+}
+function clamp(min,v,max){return Math.max(min,Math.min(max,v));}
+initSky();drawSky();window.addEventListener('resize',initSky);
+
+/* shoot a star occasionally */
+function triggerShoot(){
+  shootX=Math.random()*W*.4;
+  shootY=Math.random()*H*.3;
+  shootP=0;shootActive=true;
+}
+setInterval(triggerShoot,4500);
+setTimeout(triggerShoot,1200);
+
+/* ── CANDLE BLOW ── */
+const candleWrap=document.getElementById('candleWrap');
+const sceneCandle=document.getElementById('sceneCandle');
+const sceneLetter=document.getElementById('sceneLetter');
+let blown=false;
+
+function blowCandle(x,y){
+  if(blown)return;
+  blown=true;
+  candleWrap.classList.add('blown');
+  /* particle burst — warm */
+  spawnBurst(x,y,['#ffcc40','#ff8c00','#fff4a0','#ffb347','rgba(255,255,255,.8)'],16);
+  /* after smoke, fade out scene 1, show scene 2 */
+  setTimeout(()=>{
+    sceneCandle.style.transition='opacity .8s';
+    sceneCandle.style.opacity='0';
+  },900);
+  setTimeout(()=>{
+    sceneCandle.style.display='none';
+    sceneLetter.classList.add('show');
+    /* trigger a shooting star */
+    triggerShoot();
+    /* rain stars on screen */
+    rainStars();
+  },1800);
+}
+function bindEl(el,fn){
+  el.addEventListener('click',e=>fn(e.clientX,e.clientY));
+  el.addEventListener('touchend',e=>{e.preventDefault();const t=e.changedTouches[0];fn(t.clientX,t.clientY);},{passive:false});
+}
+bindEl(candleWrap,blowCandle);
+
+/* ── WISH STARS ── */
+const wishMessages=[
+  '✨ your wish is on its way to the stars 🌟',
+  '🌙 the moon heard you, Yashika 💛',
+  '⭐ this one will come true, promise 🌸',
+];
+let wishedCount=0;
+document.querySelectorAll('.wish-star').forEach((s,i)=>{
+  function tapStar(x,y){
+    if(s.classList.contains('wished'))return;
+    s.classList.add('wished');
+    wishedCount++;
+    /* shower stars */
+    shower(x,y,['⭐','🌟','✨','💫','🌙','🌸','💛'],10);
+    spawnBurst(x,y,['#ffe066','#f0c060','#c8b4f0','#ffb3c8'],10);
+    triggerShoot();
+    const wm=document.getElementById('wishMsg');
+    wm.style.opacity='0';
+    setTimeout(()=>{
+      wm.textContent=wishMessages[i%wishMessages.length];
+      wm.style.transition='opacity .5s';wm.style.opacity='1';
+    },220);
+  }
+  bindEl(s,tapStar);
+});
+
+/* ── RAIN STARS on transition ── */
+function rainStars(){
+  const emojis=['⭐','🌟','✨','💫','🌙'];
+  for(let i=0;i<18;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');e.className='pop-star';
+      e.textContent=emojis[~~(Math.random()*emojis.length)];
+      const x=Math.random()*W,y=Math.random()*H*.4;
+      e.style.cssText=`left:${x}px;top:${y}px;font-size:${14+Math.random()*20}px;`;
+      const d=50+Math.random()*120;
+      const ang=Math.random()*Math.PI*2;
+      e.style.setProperty('--px',Math.cos(ang)*d+'px');
+      e.style.setProperty('--py',(30+Math.random()*80)+'px');
+      e.style.setProperty('--r',(Math.random()*360)+'deg');
+      const dur=1+Math.random()*1;
+      e.style.animationDuration=dur+'s';
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),(dur*1000)+100);
+    },i*80);
+  }
+}
+
+/* ── HELPERS ── */
+function spawnBurst(x,y,cols,n){
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div');p.className='pt';
+    const col=cols[~~(Math.random()*cols.length)],sz=3+Math.random()*5;
+    p.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 6px ${col};`;
+    const ang=(i/n)*Math.PI*2,d=38+Math.random()*80;
+    p.style.setProperty('--px',Math.cos(ang)*d+'px');
+    p.style.setProperty('--py',Math.sin(ang)*d+'px');
+    p.style.animationDuration=(.4+Math.random()*.5)+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),950);
+  }
+}
+function shower(x,y,emojis,count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');e.className='pop-star';
+      e.textContent=emojis[~~(Math.random()*emojis.length)];
+      e.style.cssText=`left:${x}px;top:${y}px;font-size:${16+Math.random()*16}px;`;
+      const ang=Math.random()*Math.PI*2,d=55+Math.random()*110;
+      e.style.setProperty('--px',Math.cos(ang)*d+'px');
+      e.style.setProperty('--py',(Math.sin(ang)*d-50-Math.random()*70)+'px');
+      e.style.setProperty('--r',(Math.random()*360-180)+'deg');
+      const dur=.75+Math.random()*.7;
+      e.style.animationDuration=dur+'s';
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),(dur*1000)+80);
+    },i*38);
+  }
+}
+</script>
+</body>
+</html>
